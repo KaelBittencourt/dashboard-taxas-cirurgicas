@@ -16,7 +16,10 @@ dist-ssr
 .nitro
 *.local
 
-# Wrangler / Cloudflare
+# Vercel
+.vercel/
+
+# Cloudflare (legacy)
 .wrangler/
 .dev.vars
 
