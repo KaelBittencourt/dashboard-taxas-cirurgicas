@@ -1,32 +1,28 @@
 import { Record } from "./sheet";
 
 export interface Filters {
-  dateStart: string;
-  dateEnd: string;
+  selectedMonths: string[]; // ["01","03"] etc
+  selectedYears: string[];   // ["2024","2025"] etc
   specialty: string; // category
   surgeon: string;
   procedure: string;
   sector: string;
   reason: string;
-  month: string;
   search: string;
 }
 
 export const emptyFilters: Filters = {
-  dateStart: "",
-  dateEnd: "",
+  selectedMonths: [],
+  selectedYears: [],
   specialty: "",
   surgeon: "",
   procedure: "",
   sector: "",
   reason: "",
-  month: "",
   search: "",
 };
 
 export function applyFilters(records: Record[], f: Filters): Record[] {
-  const ds = f.dateStart ? new Date(f.dateStart) : null;
-  const de = f.dateEnd ? new Date(f.dateEnd) : null;
   const q = f.search.trim().toLowerCase();
   return records.filter((r) => {
     if (f.specialty && r.category !== f.specialty) return false;
@@ -34,9 +30,18 @@ export function applyFilters(records: Record[], f: Filters): Record[] {
     if (f.surgeon && r.surgeon !== f.surgeon) return false;
     if (f.procedure && r.procedure !== f.procedure) return false;
     if (f.reason && r.reason !== f.reason) return false;
-    if (f.month && r.monthKey !== f.month) return false;
-    if (ds && (!r.date || r.date < ds)) return false;
-    if (de && (!r.date || r.date > de)) return false;
+
+    // Month/Year filtering
+    if (f.selectedYears.length > 0) {
+      if (!r.date) return false;
+      if (!f.selectedYears.includes(String(r.date.getFullYear()))) return false;
+    }
+    if (f.selectedMonths.length > 0) {
+      if (!r.date) return false;
+      const m = String(r.date.getMonth() + 1).padStart(2, "0");
+      if (!f.selectedMonths.includes(m)) return false;
+    }
+
     if (q) {
       const hay = `${r.surgeon} ${r.procedure} ${r.reason} ${r.category}`.toLowerCase();
       if (!hay.includes(q)) return false;

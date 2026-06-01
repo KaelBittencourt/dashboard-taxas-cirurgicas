@@ -95,20 +95,20 @@ function Dashboard() {
   }, [filtered]);
 
   return (
-    <div className="min-h-screen bg-gradient-radial pb-12">
+    <div className="min-h-screen bg-gradient-radial pb-8 sm:pb-12">
       <div className="mx-auto max-w-[1440px]">
-        <header className="px-6 pt-6">
+        <header className="px-3 pt-4 sm:px-6 sm:pt-6">
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="flex flex-wrap items-end justify-between gap-3"
+            className="flex flex-wrap items-end justify-between gap-2"
           >
             <div>
-              <div className="text-xs uppercase tracking-widest text-primary">BI Hospitalar</div>
-              <h1 className="font-display text-3xl font-semibold text-foreground">
+              <div className="text-[10px] sm:text-xs uppercase tracking-widest text-primary">BI Hospitalar</div>
+              <h1 className="font-display text-xl sm:text-3xl font-semibold text-foreground">
                 Taxas Cirúrgicas
               </h1>
-              <p className="mt-1 text-sm text-muted-foreground">
+              <p className="mt-0.5 text-xs sm:text-sm text-muted-foreground">
                 Indicador em tempo real • atualização automática.
               </p>
             </div>
@@ -129,18 +129,18 @@ function Dashboard() {
         />
 
         {error && (
-          <div className="mx-6 mt-3 flex items-center gap-2 rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive">
-            <AlertTriangle className="h-4 w-4" /> Falha ao buscar dados. Exibindo cache local quando disponível.
+          <div className="mx-2 sm:mx-6 mt-2 flex items-center gap-2 rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs sm:text-sm text-destructive">
+            <AlertTriangle className="h-4 w-4 shrink-0" /> Falha ao buscar dados. Exibindo cache local quando disponível.
           </div>
         )}
 
-        <div ref={exportRef} className="space-y-4 px-3 pt-4 md:px-6">
+        <div ref={exportRef} className="space-y-3 sm:space-y-4 px-2 pt-3 sm:px-3 md:px-6 sm:pt-4">
           {isLoading ? (
             <LoadingSkeleton />
           ) : (
             <>
               {/* KPIs */}
-              <section className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
+              <section className="grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-3 xl:grid-cols-4">
                 <KpiCard label="Cirurgias previstas" value={kpis.planned} icon={CalendarClock} accent="primary" delay={0.0} />
                 <KpiCard label="Realizadas" value={kpis.performed} icon={CheckCircle2} accent="success" delta={deltaRealization} delay={0.05} />
                 <KpiCard label="Faltantes" value={kpis.missed} icon={UserX} accent="warning" delay={0.1} />
@@ -152,12 +152,12 @@ function Dashboard() {
               </section>
 
               {/* KPIs Absenteísmo por Setor */}
-              <div className="mt-8 mb-4">
-                <h3 className="text-sm font-semibold tracking-wider text-muted-foreground uppercase">
+              <div className="mt-4 sm:mt-8 mb-2 sm:mb-4">
+                <h3 className="text-xs sm:text-sm font-semibold tracking-wider text-muted-foreground uppercase">
                   Taxa de Absenteísmo por Setor
                 </h3>
               </div>
-              <section className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+              <section className="grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-3 xl:grid-cols-6">
                 {sectorAbsKpis.map((s, i) => {
                   let accent: "success" | "warning" | "destructive" = "success";
                   if (s.rate >= 10) accent = "destructive";
@@ -176,14 +176,14 @@ function Dashboard() {
               </section>
 
               {/* Time series */}
-              <section className="grid gap-4 xl:grid-cols-1">
+              <section className="grid gap-3 sm:gap-4">
                 <ChartCard title="Evolução do Volume Cirúrgico" subtitle="Previstas vs. realizadas, faltantes e canceladas">
                   <MonthlyTimeSeries records={filtered} />
                 </ChartCard>
               </section>
 
               {/* Absenteísmo block */}
-              <section className="grid gap-4 xl:grid-cols-2">
+              <section className="grid gap-3 sm:gap-4 md:grid-cols-2">
                 <ChartCard
                   title="Taxa de Faltas por Unidade"
                   subtitle="Verde <5% • Amarelo 5-10% • Vermelho >10%"
@@ -201,8 +201,8 @@ function Dashboard() {
 
 
               {/* Cancellations */}
-              <section className="grid gap-4 xl:grid-cols-2">
-                <div className="flex flex-col gap-4">
+              <section className="grid gap-3 sm:gap-4 md:grid-cols-2">
+                <div className="flex flex-col gap-3 sm:gap-4">
                   <ChartCard title="Principais Causadores de Suspensão" subtitle="Distribuição" className="flex-1">
                     <ReasonsPie records={filtered} />
                   </ChartCard>
@@ -216,14 +216,14 @@ function Dashboard() {
               </section>
 
               {/* Accumulated */}
-              <section className="grid gap-4 xl:grid-cols-1">
+              <section className="grid gap-3 sm:gap-4">
                 <ChartCard title="Curva de Crescimento da Produção" subtitle="Visão progressiva ao longo dos meses">
                   <AccumulatedArea records={filtered} />
                 </ChartCard>
               </section>
 
               {/* Composição */}
-              <section className="grid gap-4 xl:grid-cols-1">
+              <section className="grid gap-3 sm:gap-4">
                 <ChartCard title="Composição do Status Cirúrgico por Mês" subtitle="Realizadas, faltantes e canceladas">
                   <StackedBars records={filtered} />
                 </ChartCard>
@@ -233,7 +233,7 @@ function Dashboard() {
               </section>
 
               {/* Specialty deep dives */}
-              <section className="grid gap-4 xl:grid-cols-3">
+              <section className="grid gap-3 sm:gap-4 md:grid-cols-2 xl:grid-cols-3">
                 <SpecialtyCard
                   title="Oftalmologia"
                   accent="text-chart-1"
@@ -252,7 +252,7 @@ function Dashboard() {
                 />
               </section>
 
-              <section className="grid gap-4 xl:grid-cols-2">
+              <section className="grid gap-3 sm:gap-4 md:grid-cols-2">
                 <ChartCard title="Ranking de Produtividade Cirúrgica" subtitle="Por número de cirurgias realizadas">
                   <Ranking records={filtered} by="surgeon" metric="productivity" />
                 </ChartCard>
@@ -270,13 +270,13 @@ function Dashboard() {
           {modal && (
             <motion.div
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-              className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 p-4 backdrop-blur"
+              className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-background/80 p-0 sm:p-4 backdrop-blur"
               onClick={() => setModal(null)}
             >
               <motion.div
                 initial={{ scale: 0.95, y: 10 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.95, y: 10 }}
                 onClick={(e) => e.stopPropagation()}
-                className="card-surface max-h-[80vh] w-full max-w-3xl overflow-auto p-4"
+                className="card-surface max-h-[85vh] sm:max-h-[80vh] w-full max-w-3xl overflow-auto p-3 sm:p-4 rounded-t-2xl sm:rounded-xl"
               >
                 <div className="mb-3 flex items-center justify-between">
                   <h3 className="font-display text-lg">{modal.title}</h3>

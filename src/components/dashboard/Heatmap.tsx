@@ -47,7 +47,7 @@ export function Heatmap({
                       transition={{ delay: (di + mi) * 0.005 }}
                       title={`${day} ${m}: ${v}`}
                       className="m-[2px] h-7 rounded-sm border border-border/50"
-                      style={{ background: `hsl(28 100% 55% / ${alpha})` }}
+                      style={{ background: `hsl(var(--warning) / ${alpha})` }}
                     />
                   );
                 })}

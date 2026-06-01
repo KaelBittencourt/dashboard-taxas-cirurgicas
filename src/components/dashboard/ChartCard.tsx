@@ -16,12 +16,12 @@ export function ChartCard({ title, subtitle, children, className = "", action, d
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay }}
-      className={`card-surface flex flex-col p-4 ${className}`}
+      className={`card-surface flex flex-col p-3 sm:p-4 ${className}`}
     >
-      <div className="mb-3 flex items-start justify-between gap-2">
+      <div className="mb-2 sm:mb-3 flex items-start justify-between gap-2">
         <div>
-          <h3 className="font-display text-sm font-semibold text-foreground">{title}</h3>
-          {subtitle && <p className="mt-0.5 text-xs text-muted-foreground">{subtitle}</p>}
+          <h3 className="font-display text-xs sm:text-sm font-semibold text-foreground">{title}</h3>
+          {subtitle && <p className="mt-0.5 text-[10px] sm:text-xs text-muted-foreground">{subtitle}</p>}
         </div>
         {action}
       </div>

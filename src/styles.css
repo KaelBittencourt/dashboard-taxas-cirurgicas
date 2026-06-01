@@ -2,47 +2,71 @@
 @source "../src";
 @import "tw-animate-css";
 
+/*
+ * ═══════════════════════════════════════════════════════════
+ *  DESIGN SYSTEM — PADRÃO HOSPITALAR / CENTRO CIRÚRGICO
+ *
+ *  Referências cromáticas:
+ *    • Azul-petróleo (scrubs / uniforme médico)     → primary
+ *    • Verde-cirúrgico (campos operatórios)         → accent / success
+ *    • Cinza-aço (inox, equipamentos)               → muted / surfaces
+ *    • Âmbar clínico (alerta / atenção)             → warning
+ *    • Coral cirúrgico (urgência / risco)            → destructive
+ * ═══════════════════════════════════════════════════════════
+ */
+
 @layer base {
   :root {
-    --radius: 0.75rem;
+    --radius: 0.625rem;
 
-    --background: 220 20% 8%;
-    --foreground: 213 31% 91%;
+    /* ── Superfícies (cinza-aço frio, evocando ambiente estéril) ── */
+    --background: 205 25% 7%;
+    --foreground: 200 15% 92%;
 
-    --card: 220 18% 12%;
-    --card-foreground: 213 31% 91%;
+    --card: 205 20% 11%;
+    --card-foreground: 200 15% 92%;
 
-    --popover: 220 18% 12%;
-    --popover-foreground: 213 31% 91%;
+    --popover: 205 20% 11%;
+    --popover-foreground: 200 15% 92%;
 
-    --primary: 210 100% 56%;
-    --primary-foreground: 220 20% 8%;
+    /* ── Azul-petróleo (scrubs médicos) ── */
+    --primary: 195 65% 42%;
+    --primary-foreground: 200 20% 97%;
 
-    --secondary: 220 15% 18%;
-    --secondary-foreground: 213 31% 91%;
+    --secondary: 200 15% 16%;
+    --secondary-foreground: 200 15% 92%;
 
-    --muted: 220 15% 16%;
-    --muted-foreground: 217 10% 64%;
+    --muted: 200 12% 15%;
+    --muted-foreground: 200 8% 52%;
 
-    --accent: 172 66% 50%;
-    --accent-foreground: 220 20% 8%;
+    /* ── Verde-cirúrgico (campos operatórios) ── */
+    --accent: 168 42% 40%;
+    --accent-foreground: 200 20% 97%;
 
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 213 31% 91%;
+    /* ── Semânticos hospitalares ── */
+    --destructive: 0 55% 50%;
+    --destructive-foreground: 200 15% 92%;
 
-    --warning: 38 92% 55%;
-    --success: 142 70% 50%;
+    --warning: 38 72% 50%;
+    --success: 158 45% 42%;
 
-    --border: 220 15% 18%;
-    --input: 220 15% 18%;
-    --ring: 210 100% 56%;
+    /* ── Chrome ── */
+    --border: 200 12% 18%;
+    --input: 200 12% 18%;
+    --ring: 195 65% 42%;
 
-    --chart-1: 210 100% 56%;
-    --chart-2: 172 66% 50%;
-    --chart-3: 28 100% 55%;
-    --chart-4: 265 85% 65%;
-    --chart-5: 350 80% 60%;
-    --chart-6: 142 70% 50%;
+    /* ── Paleta de gráficos (tons hospitalares dessaturados) ── */
+    --chart-1: 195 65% 42%;     /* Azul-petróleo — primary */
+    --chart-2: 168 42% 40%;     /* Verde-cirúrgico — accent */
+    --chart-3: 38 72% 50%;      /* Âmbar clínico — warning */
+    --chart-4: 220 35% 55%;     /* Azul-estetoscópio */
+    --chart-5: 0 55% 50%;       /* Coral urgência — destructive */
+    --chart-6: 158 45% 42%;     /* Verde-vital — success */
+
+    /* ── Medalhas ranking ── */
+    --medal-gold: 42 75% 50%;
+    --medal-silver: 200 8% 58%;
+    --medal-bronze: 25 45% 42%;
   }
 }
 
@@ -81,28 +105,41 @@
   --color-chart-5: hsl(var(--chart-5));
   --color-chart-6: hsl(var(--chart-6));
 
+  --color-medal-gold: hsl(var(--medal-gold));
+  --color-medal-silver: hsl(var(--medal-silver));
+  --color-medal-bronze: hsl(var(--medal-bronze));
+
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Space Grotesk", "Inter", sans-serif;
 
-  --shadow-card: 0 1px 0 0 hsl(220 15% 22% / 0.4), 0 10px 30px -10px hsl(220 40% 2% / 0.6);
-  --shadow-glow: 0 0 0 1px hsl(210 100% 56% / 0.35), 0 10px 40px -10px hsl(210 100% 56% / 0.45);
+  --shadow-card: 0 1px 0 0 hsl(200 12% 20% / 0.3), 0 8px 24px -8px hsl(205 30% 3% / 0.5);
+  --shadow-glow: 0 0 0 1px hsl(195 65% 42% / 0.25), 0 8px 32px -8px hsl(195 65% 42% / 0.30);
 }
 
 @layer base {
   * {
     border-color: hsl(var(--border));
   }
-  html, body {
+
+  html,
+  body {
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
-  h1, h2, h3, h4, h5, h6, .font-display {
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .font-display {
     font-family: var(--font-display);
     letter-spacing: -0.01em;
   }
-  
+
   /* Fix options color inside selects */
   option {
     background-color: hsl(var(--card));
@@ -111,59 +148,88 @@
   }
 }
 
+/* Gradiente de fundo — sutil reflexo azul-petróleo / verde-cirúrgico */
 .bg-gradient-radial {
   background:
-    radial-gradient(1200px 600px at 10% -10%, hsl(210 100% 56% / 0.12), transparent 60%),
-    radial-gradient(1000px 500px at 110% 10%, hsl(172 66% 50% / 0.10), transparent 60%),
+    radial-gradient(1200px 600px at 10% -10%, hsl(195 65% 42% / 0.07), transparent 60%),
+    radial-gradient(1000px 500px at 110% 10%, hsl(168 42% 40% / 0.05), transparent 60%),
     hsl(var(--background));
 }
 
+/* Card com gradiente cinza-aço */
 .card-surface {
-  background: linear-gradient(180deg, hsl(220 18% 13%) 0%, hsl(220 18% 11%) 100%);
+  background: linear-gradient(180deg, hsl(205 20% 12%) 0%, hsl(205 20% 10%) 100%);
   border: 1px solid hsl(var(--border));
   box-shadow: var(--shadow-card);
   border-radius: var(--radius-lg);
 }
 
-.glow-primary { box-shadow: var(--shadow-glow); }
+.glow-primary {
+  box-shadow: var(--shadow-glow);
+}
 
 /* ── Global scrollbar ── */
 * {
   scrollbar-width: thin;
-  scrollbar-color: hsl(220 15% 22%) transparent;
+  scrollbar-color: hsl(200 12% 22%) transparent;
 }
 
-::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
 ::-webkit-scrollbar-thumb {
-  background: hsl(220 15% 24%);
+  background: hsl(200 12% 24%);
   border-radius: 999px;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: hsl(220 15% 32%);
-}
-::-webkit-scrollbar-corner { background: transparent; }
 
-.scrollbar-thin::-webkit-scrollbar { width: 5px; height: 5px; }
-.scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(200 12% 32%);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
 .scrollbar-thin::-webkit-scrollbar-thumb {
-  background: hsl(220 15% 22%);
+  background: hsl(200 12% 22%);
   border-radius: 999px;
   border: 1px solid transparent;
   background-clip: padding-box;
 }
+
 .scrollbar-thin::-webkit-scrollbar-thumb:hover {
-  background: hsl(210 20% 35%);
+  background: hsl(195 15% 32%);
   border-color: transparent;
   background-clip: padding-box;
 }
 
 @keyframes shimmer {
-  0% { background-position: -400px 0; }
-  100% { background-position: 400px 0; }
+  0% {
+    background-position: -400px 0;
+  }
+
+  100% {
+    background-position: 400px 0;
+  }
 }
+
 .skeleton {
-  background: linear-gradient(90deg, hsl(220 15% 14%) 0%, hsl(220 15% 18%) 50%, hsl(220 15% 14%) 100%);
+  background: linear-gradient(90deg, hsl(205 15% 13%) 0%, hsl(205 15% 17%) 50%, hsl(205 15% 13%) 100%);
   background-size: 800px 100%;
   animation: shimmer 1.4s infinite linear;
   border-radius: 8px;
