@@ -16,9 +16,87 @@
  */
 
 @layer base {
+  /* ── LIGHT THEME (padrão) ── */
   :root {
     --radius: 0.625rem;
 
+    /* ── Superfícies (tom azulado sutil, evoca ambiente hospitalar limpo) ── */
+    --background: 210 25% 96%;
+    --foreground: 210 30% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 30% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 30% 12%;
+
+    /* ── Azul-petróleo (scrubs médicos) ── */
+    --primary: 195 70% 34%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 18% 93%;
+    --secondary-foreground: 210 22% 18%;
+
+    --muted: 210 14% 91%;
+    --muted-foreground: 210 10% 42%;
+
+    /* ── Verde-cirúrgico (campos operatórios) ── */
+    --accent: 168 48% 32%;
+    --accent-foreground: 0 0% 100%;
+
+    /* ── Semânticos hospitalares ── */
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --warning: 35 80% 42%;
+    --success: 158 50% 32%;
+
+    /* ── Chrome ── */
+    --border: 210 18% 82%;
+    --input: 210 18% 84%;
+    --ring: 195 70% 34%;
+
+    /* ── Paleta de gráficos (tons hospitalares mais vibrantes) ── */
+    --chart-1: 195 70% 34%;
+    --chart-2: 168 48% 32%;
+    --chart-3: 35 80% 42%;
+    --chart-4: 220 42% 46%;
+    --chart-5: 0 62% 45%;
+    --chart-6: 158 50% 32%;
+
+    /* ── Medalhas ranking ── */
+    --medal-gold: 42 82% 42%;
+    --medal-silver: 210 8% 50%;
+    --medal-bronze: 25 50% 36%;
+
+    /* ── Chart tokens (usados nos gráficos Recharts) ── */
+    --chart-grid: 210 16% 86%;
+    --chart-axis-text: 210 10% 42%;
+    --chart-card-bg: 0 0% 100%;
+    --chart-tooltip-bg: 0 0% 100%;
+    --chart-tooltip-border: 210 18% 84%;
+    --chart-tooltip-shadow: 210 20% 50% / 0.20;
+    --chart-cursor-fill: 195 70% 34% / 0.08;
+
+    /* ── Gradient / surface tokens ── */
+    --gradient-primary-alpha: 195 70% 34% / 0.06;
+    --gradient-accent-alpha: 168 48% 32% / 0.04;
+    --card-surface-top: 0 0% 100%;
+    --card-surface-bottom: 210 16% 97%;
+    --shadow-card: 0 1px 2px 0 hsl(210 20% 70% / 0.15), 0 4px 20px -4px hsl(210 25% 50% / 0.10), 0 0 0 1px hsl(210 18% 82% / 0.5);
+    --shadow-glow: 0 0 0 1px hsl(195 70% 34% / 0.20), 0 8px 32px -8px hsl(195 70% 34% / 0.15);
+
+    /* ── Scrollbar ── */
+    --scrollbar-thumb: 210 12% 80%;
+    --scrollbar-thumb-hover: 210 12% 68%;
+
+    /* ── Skeleton ── */
+    --skeleton-from: 210 16% 91%;
+    --skeleton-via: 210 16% 86%;
+  }
+
+  /* ── DARK THEME ── */
+  .dark {
     /* ── Superfícies (cinza-aço frio, evocando ambiente estéril) ── */
     --background: 205 25% 7%;
     --foreground: 200 15% 92%;
@@ -56,17 +134,42 @@
     --ring: 195 65% 42%;
 
     /* ── Paleta de gráficos (tons hospitalares dessaturados) ── */
-    --chart-1: 195 65% 42%;     /* Azul-petróleo — primary */
-    --chart-2: 168 42% 40%;     /* Verde-cirúrgico — accent */
-    --chart-3: 38 72% 50%;      /* Âmbar clínico — warning */
-    --chart-4: 220 35% 55%;     /* Azul-estetoscópio */
-    --chart-5: 0 55% 50%;       /* Coral urgência — destructive */
-    --chart-6: 158 45% 42%;     /* Verde-vital — success */
+    --chart-1: 195 65% 42%;
+    --chart-2: 168 42% 40%;
+    --chart-3: 38 72% 50%;
+    --chart-4: 220 35% 55%;
+    --chart-5: 0 55% 50%;
+    --chart-6: 158 45% 42%;
 
     /* ── Medalhas ranking ── */
     --medal-gold: 42 75% 50%;
     --medal-silver: 200 8% 58%;
     --medal-bronze: 25 45% 42%;
+
+    /* ── Chart tokens ── */
+    --chart-grid: 200 12% 18%;
+    --chart-axis-text: 200 8% 52%;
+    --chart-card-bg: 205 20% 11%;
+    --chart-tooltip-bg: 205 20% 12%;
+    --chart-tooltip-border: 200 12% 20%;
+    --chart-tooltip-shadow: 205 30% 3% / 0.45;
+    --chart-cursor-fill: 195 65% 42% / 0.06;
+
+    /* ── Gradient / surface tokens ── */
+    --gradient-primary-alpha: 195 65% 42% / 0.07;
+    --gradient-accent-alpha: 168 42% 40% / 0.05;
+    --card-surface-top: 205 20% 12%;
+    --card-surface-bottom: 205 20% 10%;
+    --shadow-card: 0 1px 0 0 hsl(200 12% 20% / 0.3), 0 8px 24px -8px hsl(205 30% 3% / 0.5);
+    --shadow-glow: 0 0 0 1px hsl(195 65% 42% / 0.25), 0 8px 32px -8px hsl(195 65% 42% / 0.30);
+
+    /* ── Scrollbar ── */
+    --scrollbar-thumb: 200 12% 22%;
+    --scrollbar-thumb-hover: 200 12% 32%;
+
+    /* ── Skeleton ── */
+    --skeleton-from: 205 15% 13%;
+    --skeleton-via: 205 15% 17%;
   }
 }
 
@@ -111,9 +214,6 @@
 
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Space Grotesk", "Inter", sans-serif;
-
-  --shadow-card: 0 1px 0 0 hsl(200 12% 20% / 0.3), 0 8px 24px -8px hsl(205 30% 3% / 0.5);
-  --shadow-glow: 0 0 0 1px hsl(195 65% 42% / 0.25), 0 8px 32px -8px hsl(195 65% 42% / 0.30);
 }
 
 @layer base {
@@ -151,14 +251,14 @@
 /* Gradiente de fundo — sutil reflexo azul-petróleo / verde-cirúrgico */
 .bg-gradient-radial {
   background:
-    radial-gradient(1200px 600px at 10% -10%, hsl(195 65% 42% / 0.07), transparent 60%),
-    radial-gradient(1000px 500px at 110% 10%, hsl(168 42% 40% / 0.05), transparent 60%),
+    radial-gradient(1200px 600px at 10% -10%, hsl(var(--gradient-primary-alpha)), transparent 60%),
+    radial-gradient(1000px 500px at 110% 10%, hsl(var(--gradient-accent-alpha)), transparent 60%),
     hsl(var(--background));
 }
 
-/* Card com gradiente cinza-aço */
+/* Card com gradiente */
 .card-surface {
-  background: linear-gradient(180deg, hsl(205 20% 12%) 0%, hsl(205 20% 10%) 100%);
+  background: linear-gradient(180deg, hsl(var(--card-surface-top)) 0%, hsl(var(--card-surface-bottom)) 100%);
   border: 1px solid hsl(var(--border));
   box-shadow: var(--shadow-card);
   border-radius: var(--radius-lg);
@@ -171,7 +271,7 @@
 /* ── Global scrollbar ── */
 * {
   scrollbar-width: thin;
-  scrollbar-color: hsl(200 12% 22%) transparent;
+  scrollbar-color: hsl(var(--scrollbar-thumb)) transparent;
 }
 
 ::-webkit-scrollbar {
@@ -184,12 +284,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: hsl(200 12% 24%);
+  background: hsl(var(--scrollbar-thumb));
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: hsl(200 12% 32%);
+  background: hsl(var(--scrollbar-thumb-hover));
 }
 
 ::-webkit-scrollbar-corner {
@@ -206,14 +306,14 @@
 }
 
 .scrollbar-thin::-webkit-scrollbar-thumb {
-  background: hsl(200 12% 22%);
+  background: hsl(var(--scrollbar-thumb));
   border-radius: 999px;
   border: 1px solid transparent;
   background-clip: padding-box;
 }
 
 .scrollbar-thin::-webkit-scrollbar-thumb:hover {
-  background: hsl(195 15% 32%);
+  background: hsl(var(--scrollbar-thumb-hover));
   border-color: transparent;
   background-clip: padding-box;
 }
@@ -229,7 +329,7 @@
 }
 
 .skeleton {
-  background: linear-gradient(90deg, hsl(205 15% 13%) 0%, hsl(205 15% 17%) 50%, hsl(205 15% 13%) 100%);
+  background: linear-gradient(90deg, hsl(var(--skeleton-from)) 0%, hsl(var(--skeleton-via)) 50%, hsl(var(--skeleton-from)) 100%);
   background-size: 800px 100%;
   animation: shimmer 1.4s infinite linear;
   border-radius: 8px;

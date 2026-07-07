@@ -31,6 +31,7 @@ import {
   TrendLine,
 } from "@/components/dashboard/Charts";
 import { Ranking } from "@/components/dashboard/Ranking";
+import { ThemeToggle } from "@/components/dashboard/ThemeToggle";
 
 export const Route = createFileRoute("/")({
   component: Dashboard,
@@ -112,6 +113,7 @@ function Dashboard() {
                 Indicador em tempo real • atualização automática.
               </p>
             </div>
+            <ThemeToggle />
           </motion.div>
         </header>
 

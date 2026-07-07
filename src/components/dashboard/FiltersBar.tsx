@@ -170,7 +170,7 @@ export function FiltersBar({
       transition={{ duration: 0.4, ease: "easeOut" }}
       className="sticky top-0 z-30 mx-2 mt-3 sm:mx-3 md:mx-6"
     >
-      <div className="flex flex-col gap-3 rounded-xl border border-white/5 bg-card/80 p-3 shadow-[0_4px_20px_rgb(0,0,0,0.15)] backdrop-blur-2xl sm:p-4">
+      <div className="flex flex-col gap-3 rounded-xl border border-border/40 bg-card/80 p-3 shadow-[0_4px_20px_rgb(0,0,0,0.08)] backdrop-blur-2xl sm:p-4">
         
         {/* Header Row */}
         <div className="flex items-center justify-between gap-2">

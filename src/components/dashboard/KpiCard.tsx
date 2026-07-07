@@ -13,11 +13,11 @@ interface Props {
 }
 
 const accentMap: Record<string, string> = {
-  primary: "from-primary/20 to-transparent text-primary",
-  accent: "from-accent/20 to-transparent text-accent",
-  destructive: "from-destructive/20 to-transparent text-destructive",
-  warning: "from-warning/20 to-transparent text-warning",
-  success: "from-success/20 to-transparent text-success",
+  primary: "from-primary/15 to-transparent text-primary",
+  accent: "from-accent/15 to-transparent text-accent",
+  destructive: "from-destructive/12 to-transparent text-destructive",
+  warning: "from-warning/15 to-transparent text-warning",
+  success: "from-success/12 to-transparent text-success",
   muted: "from-muted/30 to-transparent text-foreground",
 };
 
@@ -31,7 +31,7 @@ export function KpiCard({ label, value, hint, icon: Icon, accent = "primary", de
       onClick={onClick}
       className="card-surface group relative overflow-hidden p-3 sm:p-4 text-left transition hover:border-primary/40"
     >
-      <div className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${accentMap[accent]} opacity-60`} />
+      <div className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${accentMap[accent]} opacity-80`} />
       <div className="relative flex items-start justify-between">
         <div className="min-w-0 flex-1">
           <div className="text-[10px] sm:text-xs uppercase tracking-wider text-muted-foreground truncate">{label}</div>
@@ -39,7 +39,7 @@ export function KpiCard({ label, value, hint, icon: Icon, accent = "primary", de
           {hint && <div className="mt-0.5 text-[10px] sm:text-xs text-muted-foreground">{hint}</div>}
         </div>
         {Icon && (
-          <div className={`rounded-md bg-card/80 p-1.5 sm:p-2 ${accentMap[accent].split(" ")[2]}`}>
+          <div className={`rounded-md bg-muted/60 p-1.5 sm:p-2 ${accentMap[accent].split(" ")[2]}`}>
             <Icon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
           </div>
         )}

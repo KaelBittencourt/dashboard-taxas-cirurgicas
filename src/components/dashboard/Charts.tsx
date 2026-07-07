@@ -7,9 +7,35 @@ import {
 import { Record } from "@/lib/sheet";
 import { monthlySeries } from "@/lib/analytics";
 import { formatMonthBr } from "@/lib/filters";
+import { useMemo } from "react";
 
-/* ── Tokens hospitalares (espelham CSS vars) ── */
-const T = {
+/* ── Helper: lê CSS vars computadas em tempo real ── */
+function getChartTokens() {
+  if (typeof window === "undefined") return fallbackTokens;
+  const s = getComputedStyle(document.documentElement);
+  const v = (name: string) => {
+    const raw = s.getPropertyValue(name).trim();
+    return raw ? `hsl(${raw})` : "";
+  };
+  return {
+    primary:     v("--primary"),
+    accent:      v("--accent"),
+    warning:     v("--warning"),
+    destructive: v("--destructive"),
+    success:     v("--success"),
+    steel:       v("--chart-4"),
+    grid:        v("--chart-grid"),
+    axisText:    v("--chart-axis-text"),
+    cardBg:      v("--chart-card-bg"),
+    foreground:  v("--foreground"),
+    tooltipBg:   v("--chart-tooltip-bg"),
+    tooltipBdr:  v("--chart-tooltip-border"),
+    tooltipShadow: `0 8px 24px hsl(${s.getPropertyValue("--chart-tooltip-shadow").trim()})`,
+    cursorFill:  `hsl(${s.getPropertyValue("--chart-cursor-fill").trim()})`,
+  };
+}
+
+const fallbackTokens = {
   primary:     "hsl(195 65% 42%)",
   accent:      "hsl(168 42% 40%)",
   warning:     "hsl(38 72% 50%)",
@@ -22,19 +48,44 @@ const T = {
   foreground:  "hsl(200 15% 92%)",
   tooltipBg:   "hsl(205 20% 12%)",
   tooltipBdr:  "hsl(200 12% 20%)",
-} as const;
-
-export const CHART_COLORS = [T.primary, T.accent, T.warning, T.steel, T.destructive, T.success];
-
-const S = { planned: T.primary, performed: T.accent, missed: T.warning, cancelled: T.destructive } as const;
-
-const tooltipStyle = {
-  contentStyle: { background: T.tooltipBg, border: `1px solid ${T.tooltipBdr}`, borderRadius: 8, fontSize: 12, color: T.foreground, boxShadow: "0 8px 24px hsl(205 30% 3% / 0.45)" },
-  cursor: { fill: "hsl(195 65% 42% / 0.06)" },
+  tooltipShadow: "0 8px 24px hsl(205 30% 3% / 0.45)",
+  cursorFill:  "hsl(195 65% 42% / 0.06)",
 };
-const axis = { stroke: T.axisText, fontSize: 11, tickLine: false };
+
+/** Hook that returns current theme-aware chart tokens.
+ *  Re-reads CSS vars on every render (cheap operation). */
+function useChartTheme() {
+  // We read on every render intentionally — when the .dark class toggles,
+  // React re-renders the parent and we pick up the new computed values.
+  return useMemo(() => {
+    const T = getChartTokens();
+    const S = { planned: T.primary, performed: T.accent, missed: T.warning, cancelled: T.destructive } as const;
+    const tooltipStyle = {
+      contentStyle: { background: T.tooltipBg, border: `1px solid ${T.tooltipBdr}`, borderRadius: 8, fontSize: 12, color: T.foreground, boxShadow: T.tooltipShadow },
+      cursor: { fill: T.cursorFill },
+    };
+    const axis = { stroke: T.axisText, fontSize: 11, tickLine: false };
+    return { T, S, tooltipStyle, axis };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [typeof window !== "undefined" ? document.documentElement.classList.contains("dark") : false]);
+}
+
+export const CHART_COLORS_KEYS = ["--primary", "--accent", "--warning", "--chart-4", "--destructive", "--success"] as const;
+
+export function getChartColors(): string[] {
+  if (typeof window === "undefined") return [
+    "hsl(195 65% 42%)", "hsl(168 42% 40%)", "hsl(38 72% 50%)",
+    "hsl(220 35% 55%)", "hsl(0 55% 50%)", "hsl(158 45% 42%)"
+  ];
+  const s = getComputedStyle(document.documentElement);
+  return CHART_COLORS_KEYS.map((k) => {
+    const raw = s.getPropertyValue(k).trim();
+    return raw ? `hsl(${raw})` : "hsl(0 0% 50%)";
+  });
+}
 
 export function MonthlyTimeSeries({ records }: { records: Record[] }) {
+  const { T, S, tooltipStyle, axis } = useChartTheme();
   const data = monthlySeries(records);
   return (
     <ResponsiveContainer width="100%" height={360}>
@@ -64,6 +115,7 @@ export function MonthlyTimeSeries({ records }: { records: Record[] }) {
 }
 
 export function StackedBars({ records }: { records: Record[] }) {
+  const { T, S, tooltipStyle, axis } = useChartTheme();
   const data = monthlySeries(records);
   return (
     <ResponsiveContainer width="100%" height={360}>
@@ -72,7 +124,7 @@ export function StackedBars({ records }: { records: Record[] }) {
         <XAxis dataKey="month" {...axis} tickFormatter={formatMonthBr} />
         <YAxis {...axis} />
         <Tooltip {...tooltipStyle} labelFormatter={formatMonthBr} />
-        <Legend wrapperStyle={{ fontSize: 11, color: T.axisText }} />
+        <Legend wrapperStyle={{ fontSize: 11, color: T.foreground }} />
         <Bar dataKey="performed" stackId="a" name="Realizadas" fill={S.performed} />
         <Bar dataKey="missed" stackId="a" name="Faltantes" fill={S.missed} />
         <Bar dataKey="cancelled" stackId="a" name="Canceladas" fill={S.cancelled} radius={[4, 4, 0, 0]} />
@@ -82,6 +134,7 @@ export function StackedBars({ records }: { records: Record[] }) {
 }
 
 export function AccumulatedArea({ records }: { records: Record[] }) {
+  const { T, tooltipStyle, axis } = useChartTheme();
   const series = monthlySeries(records);
   let acc = 0;
   const data = series.map((s) => ({ month: s.month, acumulado: (acc += s.performed) }));
@@ -105,6 +158,7 @@ export function AccumulatedArea({ records }: { records: Record[] }) {
 }
 
 export function TrendLine({ records }: { records: Record[] }) {
+  const { T, S, tooltipStyle, axis } = useChartTheme();
   const series = monthlySeries(records);
   const data = series.map((s) => ({
     month: s.month,
@@ -119,7 +173,7 @@ export function TrendLine({ records }: { records: Record[] }) {
         <XAxis dataKey="month" {...axis} tickFormatter={formatMonthBr} />
         <YAxis {...axis} unit="%" />
         <Tooltip {...tooltipStyle} labelFormatter={formatMonthBr} formatter={(v: number) => `${v.toFixed(1)}%`} />
-        <Legend wrapperStyle={{ fontSize: 11 }} />
+        <Legend wrapperStyle={{ fontSize: 11, color: T.foreground }} />
         <Line dataKey="realizacao" name="Realização" stroke={S.performed} strokeWidth={2} dot={false} />
         <Line dataKey="absenteismo" name="Absenteísmo" stroke={S.missed} strokeWidth={2} dot={false} />
         <Line dataKey="suspensao" name="Suspensão" stroke={S.cancelled} strokeWidth={2} dot={false} />
@@ -128,9 +182,10 @@ export function TrendLine({ records }: { records: Record[] }) {
   );
 }
 
-const CANCEL_COLORS = [T.destructive, "hsl(12 50% 48%)", "hsl(22 55% 46%)", T.warning, T.steel, "hsl(280 25% 48%)"];
+const CANCEL_COLORS_STATIC = ["hsl(0 55% 50%)", "hsl(12 50% 48%)", "hsl(22 55% 46%)", "hsl(38 72% 50%)", "hsl(220 35% 55%)", "hsl(280 25% 48%)"];
 
 export function ReasonsPie({ records }: { records: Record[] }) {
+  const { T, tooltipStyle } = useChartTheme();
   const map = new Map<string, number>();
   for (const r of records) {
     if (!r.reason) continue;
@@ -145,18 +200,19 @@ export function ReasonsPie({ records }: { records: Record[] }) {
   return (
     <ResponsiveContainer width="100%" height={280}>
       <PieChart>
-        <Tooltip {...tooltipStyle} formatter={(v: number) => [`${v} registros`, "Total"]} />
+        <Tooltip {...tooltipStyle} itemStyle={{ color: T.foreground }} formatter={(v: number) => [`${v} registros`, "Total"]} />
         <Pie data={data} dataKey="value" nameKey="name" cx="50%" cy="45%" innerRadius={70} outerRadius={100} paddingAngle={3} stroke="none">
-          {data.map((_, i) => (<Cell key={i} fill={CANCEL_COLORS[i % CANCEL_COLORS.length]} className="hover:opacity-80 transition-opacity outline-none" />))}
+          {data.map((_, i) => (<Cell key={i} fill={CANCEL_COLORS_STATIC[i % CANCEL_COLORS_STATIC.length]} className="hover:opacity-80 transition-opacity outline-none" />))}
           <Label value={total.toString()} position="center" className="text-4xl font-display font-bold fill-foreground" dy={0} />
         </Pie>
-        <Legend layout="horizontal" verticalAlign="bottom" align="center" wrapperStyle={{ fontSize: 11, paddingTop: "15px" }} />
+        <Legend layout="horizontal" verticalAlign="bottom" align="center" wrapperStyle={{ fontSize: 11, paddingTop: "15px", color: T.foreground }} />
       </PieChart>
     </ResponsiveContainer>
   );
 }
 
 export function RadarSpecialties({ records }: { records: Record[] }) {
+  const { T, S, tooltipStyle, axis } = useChartTheme();
   const map = new Map<string, { planned: number; performed: number; missed: number; cancelled: number }>();
   for (const r of records) {
     const s = map.get(r.sector) ?? { planned: 0, performed: 0, missed: 0, cancelled: 0 };
@@ -179,7 +235,7 @@ export function RadarSpecialties({ records }: { records: Record[] }) {
         <Radar dataKey="Realização" stroke={S.performed} fill={S.performed} fillOpacity={0.3} />
         <Radar dataKey="Absenteísmo" stroke={S.missed} fill={S.missed} fillOpacity={0.25} />
         <Radar dataKey="Suspensão" stroke={S.cancelled} fill={S.cancelled} fillOpacity={0.25} />
-        <Legend wrapperStyle={{ fontSize: 11 }} />
+        <Legend wrapperStyle={{ fontSize: 11, color: T.foreground }} />
         <Tooltip {...tooltipStyle} />
       </RadarChart>
     </ResponsiveContainer>
@@ -187,6 +243,7 @@ export function RadarSpecialties({ records }: { records: Record[] }) {
 }
 
 export function ScatterProdVsCancel({ records }: { records: Record[] }) {
+  const { T, tooltipStyle, axis } = useChartTheme();
   const map = new Map<string, { performed: number; cancelled: number; planned: number }>();
   for (const r of records) {
     if (!r.surgeon) continue;
@@ -208,7 +265,7 @@ export function ScatterProdVsCancel({ records }: { records: Record[] }) {
             const p: any = payload?.[0]?.payload;
             if (!p) return null;
             return (
-              <div className="rounded-lg border border-border bg-popover px-3 py-2 text-xs shadow-lg">
+              <div className="rounded-lg border border-border bg-popover px-3 py-2 text-xs shadow-lg text-popover-foreground">
                 <div className="font-semibold">{p.surgeon}</div>
                 <div>Realizadas: {p.x}</div>
                 <div>Não realizadas: {p.y.toFixed(1)}%</div>
